@@ -1,0 +1,413 @@
+/* Main Page */
+
+.view_blog_page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: #f5f6fa;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+
+/* Back Button */
+
+.view_blog_header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.blog_back_icon {
+    background: transparent;
+    border: none;
+    color: #222;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.blog_back_icon:hover {
+    background-color: #e5e5e5;
+    transform: translateX(-3px);
+}
+
+.blog_back_icon:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+
+/* Main Content Layout */
+
+.view_blog_content {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* Left Blog Details Section */
+
+.view_blog_left {
+    width: 100%;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    text-align: left;
+}
+
+
+/* Blog Title and Author */
+
+.view_blog_title_section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.view_blog_title_section h2,
+.view_blog_title_section h5,
+.view_blog_title_section p {
+    display: block;
+    width: 100%;
+    text-align: left !important;
+    float: none !important;
+    margin: 0;
+}
+
+.view_blog_title_section h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.view_blog_title_section h5 {
+    font-size: 17px;
+    font-weight: 500;
+    color: #555;
+}
+
+.view_blog_title_section p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* Blog Image */
+
+.view_blog_image {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.view_blog_image img {
+    width: 100%;
+    max-width: 100%;
+    height: 25rem;
+    object-fit: contain;
+    border-radius: 1rem;
+    display: block;
+}
+
+
+/* Blog Description */
+
+.view_blog_description_section {
+    width: 100%;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.view_blog_description_section h3 {
+    font-size: 21px;
+    color: #222;
+    margin-bottom: 12px;
+    text-align: left;
+    float: none;
+}
+
+.view_blog_description_section p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+
+/* Right Blog Management Section */
+
+.view_blog_right {
+    width: 100%;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.view_blog_right h3 {
+    font-size: 21px;
+    color: #222;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+/* Blog Status Card */
+
+.blog_status_card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+.blog_status_card strong {
+    font-size: 16px;
+    color: #333;
+}
+
+.active_status {
+    color: #198754;
+    font-weight: 700;
+}
+
+.banned_status {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+
+/* Action Buttons */
+
+.view_blog_actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.view_blog_actions button {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn_blog_ban {
+    background-color: #ffc107;
+    color: #222;
+}
+
+.btn_blog_ban:hover {
+    background-color: #e0a800;
+}
+
+.btn_blog_ban.unban_blog {
+    background-color: #198754;
+    color: #fff;
+}
+
+.btn_blog_ban.unban_blog:hover {
+    background-color: #146c43;
+}
+
+.btn_blog_delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn_blog_delete:hover {
+    background-color: #bb2d3b;
+}
+
+.view_blog_actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Delete Confirmation */
+
+.delete_confirm_box {
+    margin-top: 20px;
+    padding: 18px;
+    background-color: #fff3f3;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+}
+
+.delete_confirm_box h3 {
+    color: #842029;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.delete_confirm_box p {
+    color: #842029;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.delete_confirm_actions {
+    display: flex;
+    gap: 10px;
+}
+
+.delete_confirm_actions button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.confirm_delete_btn {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.confirm_delete_btn:hover {
+    background-color: #bb2d3b;
+}
+
+.cancel_delete_btn {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.cancel_delete_btn:hover {
+    background-color: #565e64;
+}
+
+.delete_confirm_actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Success and Error Messages */
+
+.blog_action_message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.error_text {
+    color: #842029;
+    background-color: #f8d7da;
+}
+
+.success_text {
+    color: #0f5132;
+    background-color: #d1e7dd;
+}
+
+
+/* Loading and Error */
+
+.view_blog_loading,
+.view_blog_error {
+    width: 100%;
+    padding: 40px;
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    box-sizing: border-box;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .view_blog_page {
+        padding: 15px;
+    }
+    .view_blog_content {
+        grid-template-columns: 1fr;
+    }
+    .view_blog_left,
+    .view_blog_right {
+        padding: 20px;
+    }
+    .view_blog_title_section h2 {
+        font-size: 22px;
+    }
+    .view_blog_title_section h5 {
+        font-size: 16px;
+    }
+    .view_blog_image {
+        max-width: 100%;
+    }
+    .view_blog_image img {
+        max-width: 100%;
+        height: 200px;
+    }
+    .delete_confirm_actions {
+        flex-direction: column;
+    }
+}
+
+
+/* Ban / Unban Confirmation Button */
+
+.confirm_status_btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    background-color: #ffc107;
+    color: #222;
+    transition: 0.3s ease;
+}
+
+.confirm_status_btn:hover {
+    background-color: #e0a800;
+}
+
+.confirm_status_btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

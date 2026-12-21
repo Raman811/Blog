@@ -1,0 +1,429 @@
+/* Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.view_user_page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 50px;
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+
+/* Header */
+
+.view_user_header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+
+/* Back Button */
+
+.back_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #343a40;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back_icon:hover {
+    background-color: #212529;
+}
+
+.back_icon:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Page Heading */
+
+.view_user_page h2 {
+    font-size: 26px;
+    color: #343a40;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+
+/* Main User Container */
+
+.view_user_container {
+    width: 100%;
+    max-width: 37rem;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+
+/* Profile Image */
+
+.view_user_image {
+    flex: 0 0 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.view_user_image img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10%;
+    border: 4px solid #e9ecef;
+}
+
+
+/* User Details */
+
+.view_user_content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5;
+}
+
+.view_user_content p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.view_user_content p strong {
+    color: #343a40;
+    font-weight: 600;
+}
+
+
+/* Active Status */
+
+.status_active {
+    color: #198754;
+    font-weight: bold;
+}
+
+
+/* Suspended Status */
+
+.status_suspended {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+
+/* Suspend / Activate Button */
+
+.btn_suspend {
+    width: fit-content;
+    min-width: 120px;
+    padding: 11px 25px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-left: 5rem;
+}
+
+.btn_suspend.active {
+    background-color: #dc3545;
+}
+
+.btn_suspend.active:hover {
+    background-color: #bb2d3b;
+}
+
+.btn_suspend.suspended {
+    background-color: #198754;
+}
+
+.btn_suspend.suspended:hover {
+    background-color: #146c43;
+}
+
+.btn_suspend:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Error Message */
+
+.error_message {
+    color: #dc3545 !important;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+
+/* Loading Message */
+
+.view_user_page>p {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 17px;
+    color: #555;
+}
+
+
+/* ==================================
+   Confirmation Popup
+================================== */
+
+
+/* Background Overlay */
+
+.confirmation_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+
+/* Confirmation Box */
+
+.confirmation_box {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    animation: confirmationAppear 0.2s ease;
+}
+
+
+/* Confirmation Heading */
+
+.confirmation_box h3 {
+    font-size: 21px;
+    color: #292d32;
+    margin-bottom: 15px;
+}
+
+
+/* Confirmation Message */
+
+.confirmation_box p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* Confirmation Buttons Container */
+
+.confirmation_buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* Common Button Styling */
+
+.cancel_confirmation,
+.confirm_suspend,
+.confirm_activate {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+/* Cancel Button */
+
+.cancel_confirmation {
+    background-color: #e5e7eb;
+    color: #333;
+}
+
+.cancel_confirmation:hover {
+    background-color: #d1d5db;
+}
+
+
+/* Confirm Suspend Button */
+
+.confirm_suspend {
+    background-color: #dc2626;
+    color: white;
+}
+
+.confirm_suspend:hover {
+    background-color: #b91c1c;
+}
+
+
+/* Confirm Activate Button */
+
+.confirm_activate {
+    background-color: #16a34a;
+    color: white;
+}
+
+.confirm_activate:hover {
+    background-color: #15803d;
+}
+
+
+/* Confirmation Button Active Effect */
+
+.cancel_confirmation:active,
+.confirm_suspend:active,
+.confirm_activate:active {
+    transform: scale(0.97);
+}
+
+
+/* Disabled Confirmation Buttons */
+
+.confirmation_buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* Popup Animation */
+
+@keyframes confirmationAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==================================
+   Tablet Responsive
+================================== */
+
+@media (max-width: 768px) {
+    .view_user_page {
+        padding: 25px;
+    }
+    .view_user_container {
+        gap: 25px;
+        padding: 25px;
+    }
+    .view_user_image {
+        flex: 0 0 170px;
+    }
+    .view_user_image img {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+
+/* ==================================
+   Mobile Responsive
+================================== */
+
+@media (max-width: 600px) {
+    .view_user_page {
+        padding: 20px 15px;
+    }
+    .view_user_page h2 {
+        font-size: 22px;
+    }
+    .view_user_container {
+        flex-direction: column;
+        align-items: center;
+        padding: 25px 20px;
+        gap: 25px;
+    }
+    .view_user_image {
+        flex: none;
+    }
+    .view_user_image img {
+        width: 150px;
+        height: 150px;
+    }
+    .view_user_content {
+        width: 100%;
+    }
+    .view_user_content p {
+        font-size: 14px;
+    }
+    .btn_suspend {
+        width: 100%;
+        margin-left: 0;
+    }
+    /* Mobile Confirmation Popup */
+    .confirmation_box {
+        padding: 22px 18px;
+    }
+    .confirmation_box h3 {
+        font-size: 19px;
+    }
+    .confirmation_box p {
+        font-size: 14px;
+    }
+    .confirmation_buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .confirmation_buttons button {
+        width: 100%;
+    }
+}
+
+
+/* Small Mobile Screens */
+
+@media (max-width: 400px) {
+    .view_user_page {
+        padding: 15px 10px;
+    }
+    .view_user_container {
+        padding: 20px 15px;
+    }
+    .confirmation_box {
+        padding: 20px 15px;
+    }
+}

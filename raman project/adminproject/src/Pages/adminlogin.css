@@ -1,0 +1,311 @@
+/* Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+
+/* Main Login Container */
+
+.login_info {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    max-width: 30rem;
+    min-height: 25rem;
+    padding: 3rem;
+    margin: 4rem auto;
+    background-color: #FAF9F6;
+    border-radius: 1rem;
+    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Logo and Waving Hand - Centered */
+
+.login_header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.login_header .blogs_logo {
+    display: block;
+    width: auto;
+    height: 2rem;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* Waving Hand */
+
+.login_header img.waving_hand {
+    display: block;
+    width: 2rem !important;
+    height: 2rem !important;
+    max-width: 2rem;
+    max-height: 2rem;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* Welcome Section */
+
+.login_welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.login_welcome h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.5rem;
+}
+
+.login_welcome p {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+
+/* Login Form */
+
+.login_container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+}
+
+
+/* Input Fields */
+
+.login_input {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 0.4rem;
+}
+
+.login_input label {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    color: #222;
+    font-weight: 500;
+}
+
+.login_input input {
+    width: 100%;
+    height: 2.3rem;
+    padding: 0 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    outline: none;
+    background-color: white;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.login_input input:focus {
+    border-color: rgb(25, 203, 235);
+}
+
+
+/* Password Field */
+
+.password_input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password_input input {
+    width: 100%;
+    height: 2.3rem;
+    padding: 0 2.5rem 0 0.6rem;
+}
+
+.password_toggle {
+    position: absolute;
+    right: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    cursor: pointer;
+}
+
+.password_toggle svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.password_toggle:hover {
+    color: rgb(25, 159, 182);
+}
+
+
+/* Error Messages */
+
+.error_message {
+    width: 100%;
+    display: block;
+    margin: 0.3rem 0;
+    color: red;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: left;
+}
+
+
+/* Login Button */
+
+.login_container button {
+    width: 100%;
+    min-height: 2.5rem;
+    margin-top: 0.5rem;
+    background-color: rgb(33, 159, 182);
+    border: none;
+    border-radius: 0.6rem;
+    outline: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.login_container button:hover {
+    background-color: rgb(25, 140, 160);
+}
+
+.login_container button:disabled {
+    background-color: rgb(25, 140, 160);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* Tablet Responsive */
+
+@media screen and (max-width: 1024px) {
+    .login_info {
+        max-width: 29rem;
+        padding: 2.5rem;
+        margin: 3rem auto;
+    }
+}
+
+
+/* Small Tablets */
+
+@media screen and (max-width: 768px) {
+    .login_info {
+        width: 90%;
+        max-width: 30rem;
+        padding: 2rem;
+        margin: 2.5rem auto;
+    }
+    .login_welcome h2 {
+        font-size: 1.3rem;
+    }
+    .login_welcome p {
+        font-size: 0.85rem;
+    }
+    .login_input label {
+        font-size: 0.95rem;
+    }
+    .login_container button {
+        font-size: 1rem;
+    }
+}
+
+
+/* Mobile Phones */
+
+@media screen and (max-width: 480px) {
+    .login_info {
+        width: 92%;
+        max-width: 100%;
+        min-height: auto;
+        padding: 1.5rem;
+        margin: 1.5rem auto;
+        border-radius: 0.8rem;
+    }
+    .login_header .blogs_logo {
+        height: 1.7rem;
+    }
+    .login_header img.waving_hand {
+        width: 2rem !important;
+        height: 2rem !important;
+        max-width: 2rem;
+        max-height: 2rem;
+    }
+    .login_welcome {
+        margin-bottom: 1.2rem;
+    }
+    .login_welcome h2 {
+        font-size: 1.2rem;
+    }
+    .login_welcome p {
+        font-size: 0.82rem;
+    }
+    .login_input input,
+    .password_input input {
+        height: 2.3rem;
+        font-size: 0.9rem;
+    }
+    .login_container button {
+        min-height: 2.4rem;
+        font-size: 1rem;
+    }
+    .error_message {
+        font-size: 0.8rem;
+    }
+}
+
+
+/* Very Small Mobile Phones */
+
+@media screen and (max-width: 320px) {
+    .login_info {
+        width: 95%;
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+    .login_welcome h2 {
+        font-size: 1.05rem;
+    }
+    .login_welcome p {
+        font-size: 0.75rem;
+    }
+    .login_container button {
+        font-size: 0.9rem;
+    }
+}

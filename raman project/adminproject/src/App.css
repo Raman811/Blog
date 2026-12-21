@@ -1,0 +1,51 @@
+/* Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f8f8;
+    color: #202b3c;
+}
+
+
+/* App Container */
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* Common Buttons */
+
+button {
+    font-family: inherit;
+}
+
+
+/* Common Links */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* Responsive Images */
+
+img {
+    max-width: 100%;
+    display: block;
+}
