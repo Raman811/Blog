@@ -1,0 +1,434 @@
+/* body {
+    margin: 0;
+} */
+
+
+/* Login container */
+
+.login_info {
+    padding: 3rem;
+    width: 100%;
+    align-items: stretch;
+    justify-content: center;
+    max-width: 30rem;
+    min-height: 25rem;
+    background-color: #FAF9F6;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.12);
+    margin: 4rem auto;
+    box-sizing: border-box;
+}
+
+
+/* Logo */
+
+.logo_img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo_img img {
+    height: 2rem;
+    width: auto;
+    object-fit: contain;
+}
+
+
+/* Header */
+
+.header {
+    display: flex;
+    align-items: center;
+    padding-top: 1rem;
+}
+
+.header h2 {
+    margin: 0;
+    padding: 0.4rem 0;
+}
+
+.header img {
+    height: 1.9rem;
+    width: 1.9rem;
+    margin-left: 0.5rem;
+    object-fit: contain;
+}
+
+
+/* Header description */
+
+.header_data p {
+    font-size: 1rem;
+    margin: 0;
+    padding-bottom: 1.3rem;
+}
+
+
+/* Username */
+
+.username_info {
+    width: 100%;
+    margin-bottom: 0.8rem;
+}
+
+.username_info p {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.username_info input {
+    width: 100%;
+    height: 2rem;
+    border-radius: 0.5rem;
+    padding: 0 0.5rem;
+    border: 1px solid #ccc;
+}
+
+.username_info input:focus {
+    border-color: rgb(25, 203, 235);
+    outline: none;
+}
+
+
+/* Password */
+
+.password_info {
+    width: 100%;
+}
+
+.password_info p {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.password_input {
+    position: relative;
+    width: 100%;
+}
+
+.password_input input {
+    width: 100%;
+    height: 2rem;
+    border-radius: 0.5rem;
+    padding: 0 2.2rem 0 0.5rem;
+    border: 1px solid #ccc;
+}
+
+.password_input input:focus {
+    border-color: rgb(25, 203, 235);
+    outline: none;
+}
+
+
+/* Password visibility button */
+
+.eye_button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #555;
+}
+
+
+/* Remember Me / Forgot Password */
+
+.remember_me {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+.remember_label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.remember_label input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: white;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.remember_label input[type="checkbox"]:checked {
+    background: rgb(25, 203, 235);
+    border-color: rgb(25, 203, 235);
+}
+
+.remember_label input[type="checkbox"]:checked::after {
+    content: "\2713";
+    color: white;
+}
+
+.remember_me p {
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+    color: rgb(25, 203, 235);
+}
+
+
+/* Error messages */
+
+.error_message {
+    color: red;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+    font-weight: 500;
+}
+
+
+/* Login button */
+
+.login_btn {
+    margin-top: 1rem;
+    width: 100%;
+    min-height: 2.5rem;
+    background-color: rgb(33, 159, 182);
+    border-radius: 0.6rem;
+    outline: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.login_btn:hover {
+    background-color: rgb(25, 140, 160);
+}
+
+
+/* Footer */
+
+.footer {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.footer p {
+    display: inline;
+    margin: 0;
+    color: rgb(25, 203, 235);
+    cursor: pointer;
+}
+
+
+/* Responsive design */
+
+
+/* @media (max-width: 480px) {
+    .login_info {
+        padding: 2rem 1.5rem;
+    }
+    .remember_me {
+        flex-wrap: wrap;
+    }
+} */
+
+
+/* Success message */
+
+.success_message {
+    color: rgb(25, 203, 235);
+    background-color: #e8f7ee;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 12px 0;
+    font-weight: 500;
+}
+
+.login_btn:disabled {
+    background-color: rgb(25, 140, 160);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* Red border for invalid email */
+
+.username_info input.input_error {
+    border: 1.5px solid red !important;
+    outline: none;
+}
+
+
+/* Red border for invalid password */
+
+.password_input.input_error {
+    border: 1.5px solid red !important;
+}
+
+
+/* Error message alignment */
+
+.error_message {
+    color: red;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: left !important;
+    width: 100%;
+    display: block;
+    margin: 5px 0;
+}
+
+
+/* ================================= */
+
+
+/* Responsive Design */
+
+
+/* ================================= */
+
+
+/* Laptop screens */
+
+@media screen and (max-width: 1024px) {
+    .login_info {
+        max-width: 29rem;
+        padding: 2.5rem;
+        margin: 3rem auto;
+    }
+}
+
+
+/* Tablets */
+
+@media screen and (max-width: 768px) {
+    .login_info {
+        width: 90%;
+        max-width: 30rem;
+        padding: 2rem;
+        margin: 2.5rem auto;
+    }
+    .header h2 {
+        font-size: 1.4rem;
+    }
+    .header_data p {
+        font-size: 0.9rem;
+        padding-bottom: 1rem;
+    }
+    .username_info p,
+    .password_info p {
+        font-size: 0.95rem;
+    }
+    .login_btn {
+        font-size: 1.1rem;
+    }
+}
+
+
+/* Mobile phones */
+
+@media screen and (max-width: 480px) {
+    .login_info {
+        width: 92%;
+        max-width: 100%;
+        min-height: auto;
+        padding: 1.5rem;
+        margin: 1.5rem auto;
+        border-radius: 0.8rem;
+    }
+    .logo_img img {
+        height: 1.7rem;
+    }
+    .header {
+        padding-top: 0.5rem;
+    }
+    .header h2 {
+        font-size: 1.2rem;
+    }
+    .header img {
+        height: 1.5rem;
+        width: 1.5rem;
+    }
+    .header_data p {
+        font-size: 0.85rem;
+        padding-bottom: 0.8rem;
+    }
+    .username_info input,
+    .password_input input {
+        height: 2.3rem;
+        font-size: 0.9rem;
+        box-sizing: border-box;
+    }
+    .remember_me {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .remember_label {
+        font-size: 0.85rem;
+    }
+    .remember_me p {
+        font-size: 0.85rem;
+    }
+    .login_btn {
+        min-height: 2.4rem;
+        font-size: 1rem;
+    }
+    .footer {
+        font-size: 0.85rem;
+        text-align: center;
+    }
+    .error_message {
+        font-size: 0.8rem;
+    }
+    .success_message {
+        font-size: 0.8rem;
+    }
+}
+
+
+/* Very small mobile phones */
+
+@media screen and (max-width: 320px) {
+    .login_info {
+        width: 95%;
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+    .header h2 {
+        font-size: 1.05rem;
+    }
+    .header img {
+        height: 1.3rem;
+        width: 1.3rem;
+    }
+    .remember_me {
+        align-items: flex-start;
+    }
+    .remember_label,
+    .remember_me p {
+        font-size: 0.75rem;
+    }
+    .login_btn {
+        font-size: 0.9rem;
+    }
+}

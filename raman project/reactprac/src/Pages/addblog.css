@@ -1,0 +1,485 @@
+/* Main Add Blog Page */
+
+.add_blog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    background-color: rgb(248, 244, 244);
+    box-sizing: border-box;
+}
+
+
+/* Header */
+
+.add_blog .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3rem;
+    margin: 0;
+    flex-shrink: 0;
+    padding: 1rem 1rem 0.5rem 1rem;
+    background-color: rgb(252, 248, 248);
+    box-shadow: 0 2px 10px rgba(16, 185, 214, 0.1);
+    box-sizing: border-box;
+}
+
+
+/* Logo */
+
+.add_blog .logo_img img {
+    width: 7rem;
+    height: auto;
+    object-fit: contain;
+    padding-left: 1.5rem;
+}
+
+
+/* Header Links */
+
+.add_blog .header_links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.add_blog .header_links a {
+    text-decoration: none;
+    color: black;
+}
+
+.add_blog .header_links span {
+    cursor: pointer;
+}
+
+
+/* User Profile */
+
+.add_blog .user_profile .header_profile_image {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 0;
+    margin: 0;
+}
+
+.add_blog .user_profile span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+}
+
+
+/* Sign In Button */
+
+.add_blog .user_profile .addblogsign_in {
+    align-items: center;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: rgb(41, 150, 201);
+    color: white;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+.add_blog .user_profile .addblogsign_in:hover {
+    background-color: rgb(25, 140, 160);
+}
+
+
+/* Add Blog Form Container */
+
+.addblogdata {
+    width: 100%;
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.addblog_container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* Heading */
+
+.addblog_container h3 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+
+/* Labels */
+
+.addblog_container label {
+    display: block;
+    font-size: 1rem;
+    color: black;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+
+/* Title Input */
+
+.addblog_container input[name="title"] {
+    display: block;
+    width: 100%;
+    height: 3rem;
+    border-radius: 0.5rem;
+    padding: 0 1rem;
+    border: 0.1px solid rgb(221, 218, 218);
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+}
+
+
+/* Upload Input (if used in JSX) */
+
+.addblog_container input[name="upload"] {
+    display: block;
+    width: 100%;
+    height: 17rem;
+    border-radius: 0.5rem;
+    padding: 0 1rem;
+    border: 0.1px solid rgb(221, 218, 218);
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+}
+
+
+/* Description Textarea */
+
+.addblog_container textarea {
+    display: block;
+    width: 100%;
+    min-height: 11rem;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    border: 0.1px solid rgb(221, 218, 218);
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+
+/* Add Button */
+
+.add_button {
+    width: 100%;
+    min-height: 3rem;
+    text-align: center;
+    justify-content: center;
+    background-color: rgb(31, 148, 216);
+    border: none;
+    border-radius: 0.2rem;
+    color: white;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+.add_button:hover {
+    background-color: rgb(25, 140, 160);
+}
+
+
+/* Upload Image Section */
+
+.image_upload_info {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.image_upload_info p {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+
+/* Large Upload Area */
+
+.image_upload_area {
+    width: 100%;
+    min-height: 180px;
+    border: 2px dashed #aaa;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* Upload Button */
+
+.image_upload_button {
+    background-color: rgb(33, 159, 182);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.image_upload_button:hover {
+    background-color: rgb(25, 140, 160);
+}
+
+
+/* Selected Image Filename */
+
+.selected_image_name {
+    font-size: 13px;
+    color: #555;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* Error Message */
+
+.error_message {
+    color: red;
+    font-size: 0.9rem;
+    margin: 8px 0;
+    font-weight: 500;
+}
+
+
+/* Success Message */
+
+.success_message {
+    color: rgb(41, 150, 201);
+    background-color: #e8f7ee;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 12px 0;
+    font-weight: 500;
+}
+
+
+/* Disabled Add Button */
+
+.add_button:disabled {
+    background-color: rgb(25, 140, 160);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* Red Border for Invalid Fields */
+
+.addblog_container input.input_error,
+.addblog_container textarea.input_error {
+    border: 1.5px solid red !important;
+    outline: none;
+}
+
+
+/* Red Border for Image Upload Area */
+
+.image_upload_area.input_error {
+    border: 1.5px solid red !important;
+}
+
+
+/* Error Messages */
+
+.addblog_container .error_message {
+    color: red;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: left !important;
+    width: 100%;
+    display: block;
+    margin: 5px 0;
+}
+
+
+/* Tablet Screens */
+
+@media screen and (max-width: 900px) {
+    .add_blog .header {
+        padding: 1rem;
+    }
+    .add_blog .logo_img img {
+        padding-left: 0;
+    }
+    .add_blog .header_links {
+        gap: 1.2rem;
+    }
+    .addblogdata {
+        width: 90%;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    .addblog_container h3 {
+        font-size: 1.8rem;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media screen and (max-width: 650px) {
+    .add_blog .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    .add_blog .logo_img img {
+        width: 6rem;
+    }
+    .add_blog .header_links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .add_blog .user_profile span {
+        font-size: 14px;
+    }
+    .add_blog .user_profile .addblogsign_in {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+    .addblogdata {
+        width: 95%;
+        margin: 1.5rem auto;
+        padding: 0 0.5rem;
+    }
+    .addblog_container h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .addblog_container label {
+        font-size: 0.9rem;
+    }
+    .addblog_container input[name="title"] {
+        height: 2.8rem;
+        font-size: 0.9rem;
+    }
+    .addblog_container input[name="upload"] {
+        height: 13rem;
+    }
+    .addblog_container textarea {
+        min-height: 9rem;
+        font-size: 0.9rem;
+    }
+    .image_upload_area {
+        min-height: 160px;
+        padding: 15px;
+    }
+    .image_upload_button {
+        padding: 9px 20px;
+        font-size: 14px;
+    }
+    .add_button {
+        min-height: 2.8rem;
+        font-size: 0.95rem;
+    }
+}
+
+
+/* Small Mobile Screens */
+
+@media screen and (max-width: 480px) {
+    .add_blog .header {
+        padding: 0.8rem;
+    }
+    .add_blog .header_links {
+        gap: 0.7rem;
+        font-size: 0.85rem;
+    }
+    .addblogdata {
+        width: 94%;
+        padding: 0;
+        margin: 1rem auto;
+    }
+    .addblog_container h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+    }
+    .addblog_container input[name="title"] {
+        padding: 0 0.8rem;
+        border-radius: 0.4rem;
+    }
+    .addblog_container textarea {
+        padding: 0.8rem;
+        border-radius: 0.4rem;
+    }
+    .image_upload_info p {
+        font-size: 0.9rem;
+    }
+    .image_upload_area {
+        min-height: 140px;
+        gap: 10px;
+        padding: 12px;
+    }
+    .image_upload_button {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    .selected_image_name {
+        font-size: 12px;
+    }
+    .error_message,
+    .success_message {
+        font-size: 12px;
+    }
+}
+
+
+/* Extra Small Mobile Screens */
+
+@media screen and (max-width: 320px) {
+    .add_blog .header_links {
+        gap: 0.5rem;
+        font-size: 0.75rem;
+    }
+    .addblogdata {
+        width: 96%;
+    }
+    .addblog_container h3 {
+        font-size: 1.2rem;
+    }
+    .addblog_container input[name="title"] {
+        font-size: 0.85rem;
+    }
+    .addblog_container textarea {
+        font-size: 0.85rem;
+    }
+    .image_upload_area {
+        min-height: 120px;
+        padding: 10px;
+    }
+    .image_upload_button {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+    .add_button {
+        font-size: 0.9rem;
+    }
+}

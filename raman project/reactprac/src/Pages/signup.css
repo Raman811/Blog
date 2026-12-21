@@ -1,0 +1,504 @@
+/* body {
+    margin: 0;
+} */
+
+
+/* Error messages */
+
+.error_message {
+    color: red;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+    font-weight: 500;
+    text-align: left !important;
+}
+
+
+/* Signup container */
+
+.signup_info {
+    padding: 2rem;
+    width: 100%;
+    max-width: 27rem;
+    min-height: 30rem;
+    background-color: #FAF9F6;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.12);
+    align-items: center;
+    justify-content: center;
+    margin: 3rem auto;
+    box-sizing: border-box;
+}
+
+
+/* .signup_info {
+    padding: 2rem;
+    width: 100%;
+    max-width: 27rem;
+    min-height: 35rem;
+    background-color: #FAF9F6;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.12);
+} */
+
+
+/* Logo */
+
+.logo_img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo_img img {
+    height: 2rem;
+    width: auto;
+    object-fit: contain;
+}
+
+
+/* Header */
+
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.header h3 {
+    padding-top: 0.1rem;
+    margin: 0;
+}
+
+
+/* Header description */
+
+.header_data p {
+    margin-top: 0.2rem;
+    margin-bottom: 0.5rem;
+}
+
+
+/* Username */
+
+.username_info {
+    width: 100%;
+    margin-bottom: 0.6rem;
+}
+
+.username_info p {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.username_info input {
+    width: 100%;
+    height: 2rem;
+    border-radius: 0.5rem;
+    padding: 0 0.5rem;
+    border: 1px solid #ccc;
+}
+
+.username_info input:focus {
+    border-color: rgb(25, 203, 235);
+    outline: none;
+}
+
+
+/* Email */
+
+.email_info {
+    width: 100%;
+    margin-bottom: 0.6rem;
+}
+
+.email_info p {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.email_info input {
+    width: 100%;
+    height: 2rem;
+    border-radius: 0.5rem;
+    padding: 0 0.5rem;
+    border: 1px solid #ccc;
+}
+
+.email_info input:focus {
+    border-color: rgb(25, 203, 235);
+    outline: none;
+}
+
+
+/* Password */
+
+.password_info {
+    width: 100%;
+    margin-top: 0;
+}
+
+.password_info p {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.password_input {
+    position: relative;
+    width: 100%;
+}
+
+.password_input input {
+    width: 100%;
+    height: 2rem;
+    border-radius: 0.5rem;
+    padding: 0 2.2rem 0 0.5rem;
+    border: 1px solid #ccc;
+}
+
+.password_input input:focus {
+    border-color: rgb(25, 203, 235);
+    outline: none;
+}
+
+.profile_image_info {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.profile_image_info p {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.profile_upload {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px dashed #aaa;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #f9f9f9;
+    color: #555;
+    font-size: 14px;
+}
+
+.profile_upload:hover {
+    border-color: #696cff;
+    background-color: #f0f0ff;
+}
+
+.profile_image_info small {
+    display: block;
+    margin-top: 7px;
+    color: #888;
+    font-size: 12px;
+}
+
+
+/* Password visibility button */
+
+.eye_button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #555;
+}
+
+
+/* Checkboxes */
+
+.checkbox {
+    margin-top: 0.8rem;
+}
+
+.checkbox1,
+.checkbox2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.4rem;
+}
+
+.checkbox p {
+    margin: 0;
+    display: inline;
+    white-space: nowrap;
+    cursor: pointer;
+    color: rgb(25, 203, 235);
+}
+
+.checkbox input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: white;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.checkbox input[type="checkbox"]:checked {
+    background: rgb(25, 203, 235);
+    border-color: rgb(25, 203, 235);
+}
+
+.checkbox input[type="checkbox"]:checked::after {
+    content: "\2713";
+    color: white;
+}
+
+
+/* Signup button */
+
+.signup_btn {
+    margin-top: 0.5rem;
+    width: 100%;
+    height: 2.5rem;
+    background-color: rgb(33, 159, 182);
+    border-radius: 0.6rem;
+    outline: none;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.signup_btn:hover {
+    background-color: rgb(25, 140, 160);
+}
+
+
+/* Footer */
+
+.footer {
+    margin-top: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.footer p {
+    display: inline;
+    margin: 0;
+    color: rgb(25, 203, 235);
+    cursor: pointer;
+}
+
+
+/* Responsive design */
+
+
+/* 
+@media (max-width: 480px) {
+    .signup_info {
+        padding: 1.5rem;
+    }
+} */
+
+
+/* Signup success message */
+
+.success_message {
+    color: rgb(25, 203, 235);
+    background-color: #e8f7ee;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 12px 0;
+    font-weight: 500;
+}
+
+
+/* Disabled Signup button */
+
+.signup_btn:disabled {
+    background-color: rgb(25, 140, 160);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* Error message */
+
+.error_message {
+    color: red;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+
+/* Red border for input fields */
+
+.username_info input.input_error,
+.email_info input.input_error {
+    border: 1.5px solid red !important;
+    outline: none;
+}
+
+
+/* Password error border */
+
+.password_input.input_error {
+    border: 1.5px solid red !important;
+}
+
+
+/* Profile image error border */
+
+.profile_upload.input_error {
+    border: 1.5px solid red !important;
+    color: red;
+}
+
+
+/* Success message */
+
+
+/* ================================= */
+
+
+/* Responsive Design */
+
+
+/* ================================= */
+
+
+/* Laptop screens */
+
+@media screen and (max-width: 1024px) {
+    .signup_info {
+        max-width: 27rem;
+        margin: 2.5rem auto;
+        padding: 1.8rem;
+    }
+}
+
+
+/* Tablets */
+
+@media screen and (max-width: 768px) {
+    .signup_info {
+        width: 90%;
+        max-width: 27rem;
+        padding: 1.5rem;
+        margin: 2rem auto;
+    }
+    .logo_img img {
+        height: 1.8rem;
+    }
+    .header h3 {
+        font-size: 1.2rem;
+    }
+    .username_info p,
+    .email_info p,
+    .password_info p {
+        font-size: 0.95rem;
+    }
+    .signup_btn {
+        font-size: 1rem;
+    }
+}
+
+
+/* Mobile screens */
+
+@media screen and (max-width: 480px) {
+    .signup_info {
+        width: 92%;
+        max-width: 100%;
+        min-height: auto;
+        padding: 1.2rem;
+        margin: 1.5rem auto;
+        border-radius: 0.8rem;
+    }
+    .logo_img img {
+        height: 1.6rem;
+    }
+    .header h3 {
+        font-size: 1.1rem;
+    }
+    .header_data p {
+        font-size: 0.85rem;
+    }
+    .username_info input,
+    .email_info input,
+    .password_input input {
+        height: 2.3rem;
+        font-size: 0.9rem;
+        box-sizing: border-box;
+    }
+    .profile_upload {
+        padding: 10px;
+        font-size: 0.8rem;
+        gap: 7px;
+        overflow-wrap: anywhere;
+    }
+    .profile_image_info p {
+        font-size: 0.85rem;
+    }
+    .checkbox1,
+    .checkbox2 {
+        align-items: flex-start;
+    }
+    .checkbox p {
+        white-space: normal;
+        font-size: 0.8rem;
+    }
+    .signup_btn {
+        height: 2.4rem;
+        font-size: 1rem;
+    }
+    .footer {
+        font-size: 0.85rem;
+        text-align: center;
+    }
+    .error_message {
+        font-size: 0.8rem;
+    }
+    .success_message {
+        font-size: 0.8rem;
+    }
+}
+
+
+/* Very small mobile screens */
+
+@media screen and (max-width: 320px) {
+    .signup_info {
+        width: 95%;
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+    .header h3 {
+        font-size: 1rem;
+    }
+    .checkbox p {
+        font-size: 0.75rem;
+    }
+    .signup_btn {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,771 @@
+/* .counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+} */
+
+
+/*       /////////////////Animal update/////////////////////////////*/
+
+
+/* .app {
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+
+.search_container {
+    position: relative;
+    padding: 20px;
+    text-align: center;
+    width: 30rem;
+    margin: 0 auto;
+}
+
+.search_bar {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8rem;
+    background-color: #e6d1d1;
+    outline: none;
+    margin: auto;
+    font-size: 16px;
+}
+
+.search_icon {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 1.5rem;
+    width: 1.5rem;
+    box-sizing: border-box;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.search_icon {
+    display: flex;
+    padding: 4px;
+    border: none;
+    height: 2.5rem;
+    width: 2.5rem;
+    background: transparent;
+    object-fit: contain;
+    cursor: pointer;
+    filter: invert(30%) sepia(80%) saturate(1500%) hue-rotate(195deg) brightness(90%);
+}
+
+#btn {
+    margin: 10px;
+    height: 2.5rem;
+    width: fit-content;
+}
+
+#btn_next {
+    height: 2.5rem;
+    width: 5rem;
+    float: center;
+    border-radius: .1rem;
+    background-color: rgb(129, 129, 194);
+}
+
+#btn_previous {
+    height: 2.5rem;
+    width: 5rem;
+    float: center;
+    border-radius: .1rem;
+    margin: 2rem;
+    background-color: rgb(129, 129, 194);
+}
+ */
+
+
+/*       /////////////////Counter/////////////////////////////*/
+
+
+/* 
+body {
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info {
+    height: 10rem;
+    width: 50rem;
+    background-color: rgb(223, 135, 135);
+}
+
+.update_info {
+    display: flex;
+    height: 3rem;
+    width: 100%;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-evenly;
+    margin: 1rem;
+}
+
+.btn_increment {
+    height: 3rem;
+    width: fit-content;
+}
+
+.btn_reset {
+    height: 3rem;
+    width: fit-content;
+}
+
+.btn_decrement {
+    height: 3rem;
+    width: fit-content;
+} */
+
+
+/*       /////////////////Login/////////////////////////////*/
+
+
+/* 
+body {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.info {
+    padding: 3rem;
+    margin: 2rem;
+    height: 25rem;
+    width: 20rem;
+    background-color: #FAF9F6;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.12);
+}
+
+.logo_img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo_img img {
+    height: 2rem;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding-top: 1rem;
+}
+
+.header h2 {
+    margin: 0;
+    padding: 0.4rem 0 0.4rem 0;
+}
+
+.header img {
+    height: 1.9rem;
+    width: 1.9rem;
+    margin-left: .5rem;
+}
+
+.header_data p {
+    font-size: 1rem;
+    margin: 0;
+    padding-bottom: 1.3rem;
+}
+
+.username_info {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+}
+
+.username_info p {
+    font-size: 1rem;
+    margin: 0 0 0.2rem 0;
+}
+
+.username_info input {
+    width: 100%;
+    height: 2rem;
+    border-radius: .5rem;
+    padding-left: .4rem;
+    border: 1px solid #ccc;
+    padding-right: 0;
+}
+
+.username_info input:focus {
+    border-color: #ccc;
+    outline: #ccc;
+}
+
+.password_info {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.password_info p {
+    font-size: 1rem;
+    margin: 0 0 0.2rem 0;
+}
+
+.password_input {
+    position: relative;
+}
+
+.password_input input {
+    width: 100%;
+    height: 2rem;
+    border-radius: .5rem;
+    padding-left: .4rem;
+    border: 1px solid #ccc;
+    padding-right: 0;
+}
+
+.password_input input:focus {
+    border-color: #ccc;
+    outline: #ccc;
+}
+
+.eye_button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #555;
+}
+
+.remember_me {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.remember_label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.remember_label input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: white;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+.remember_label input[type="checkbox"]:checked {
+    background: rgb(25, 203, 235);
+    border-color: rgb(25, 203, 235);
+}
+
+.remember_label input[type="checkbox"]:checked::after {
+    content: "\2713";
+    color: white;
+}
+
+.remember_me p {
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+    color: rgb(25, 203, 235);
+}
+
+.login_btn {
+    margin-top: 1rem;
+    width: 100%;
+    height: 2rem;
+    background-color: rgb(33, 159, 182);
+    border-radius: .6rem;
+    outline: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.footer {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.footer p {
+    display: inline;
+    margin: 0;
+    color: rgb(25, 203, 235);
+    cursor: pointer;
+} */
+
+
+/*       /////////////////Signup/////////////////////////////*/
+
+
+/* body {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.info {
+    padding: 3rem;
+    margin: 2rem;
+    height: 30rem;
+    width: 20rem;
+    background-color: #FAF9F6;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.12);
+}
+
+.logo_img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo_img img {
+    height: 2rem;
+    padding-bottom: .1rem;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.header h3 {
+    padding-top: 0.5rem;
+    margin: 0;
+}
+
+.header_data p {
+    margin-top: .2rem;
+    margin-bottom: 0.9rem;
+}
+
+.username_info {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: .6rem;
+}
+
+.username_info p {
+    font-size: 1rem;
+    margin: 0 0 0.2rem 0;
+}
+
+.username_info input {
+    width: 100%;
+    height: 2rem;
+    border-radius: .5rem;
+    padding-left: .4rem;
+    border: 1px solid #ccc;
+    padding-right: 0;
+}
+
+.username_info input:focus {
+    border-color: #ccc;
+    outline: #ccc;
+}
+
+.email_info {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: .6rem;
+}
+
+.email_info p {
+    font-size: 1rem;
+    margin: 0 0 0.2rem 0;
+}
+
+.email_info input {
+    width: 100%;
+    height: 2rem;
+    border-radius: .5rem;
+    padding-left: .4rem;
+    border: 1px solid #ccc;
+    padding-right: 0;
+}
+
+.email_info input:focus {
+    border-color: #ccc;
+    outline: #ccc;
+}
+
+.password_info {
+    padding-top: 0;
+    margin-top: 0;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.password_info p {
+    font-size: 1rem;
+    margin: 0 0 0.2rem 0;
+}
+
+.password_input {
+    position: relative;
+}
+
+.password_input input {
+    width: 100%;
+    height: 2rem;
+    border-radius: .5rem;
+    padding-left: .4rem;
+    border: 1px solid #ccc;
+    padding-right: 0;
+}
+
+.password_input input:focus {
+    border-color: #ccc;
+    outline: #ccc;
+}
+
+.eye_button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #555;
+}
+
+.checkbox {
+    margin-top: 1rem;
+}
+
+.checkbox1,
+.checkbox2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.7rem;
+}
+
+.checkbox p {
+    margin: 0;
+    display: inline;
+    white-space: nowrap;
+    cursor: pointer;
+    color: rgb(25, 203, 235);
+}
+
+.checkbox input[type="checkbox"] {
+    accent-color: rgb(25, 203, 235);
+    cursor: pointer;
+}
+
+.checkbox input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: white;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+.checkbox input[type="checkbox"]:checked {
+    background: rgb(25, 203, 235);
+    border-color: rgb(25, 203, 235);
+}
+
+.checkbox input[type="checkbox"]:checked::after {
+    content: "\2713";
+    color: white;
+}
+
+.login_btn {
+    margin-top: 1rem;
+    width: 100%;
+    height: 2rem;
+    background-color: rgb(33, 159, 182);
+    border-radius: .6rem;
+    outline: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.footer {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.footer p {
+    display: inline;
+    margin: 0;
+    color: rgb(25, 203, 235);
+    cursor: pointer;
+} */
+
+
+/* #root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+} */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
