@@ -1,0 +1,73 @@
+
+# Dependencies
+node_modules/
+package-lock.json
+vendor/
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build output
+dist/
+build/
+out/
+target/
+
+# Cache
+.cache/
+.tmp/
+temp/
+__pycache__/
+*.py[cod]
+
+# IDE and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Testing and coverage
+coverage/
+.nyc_output/
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Runtime files
+pids/
+*.pid
+*.seed
+
+# Docker overrides
+docker-compose.override.yml
+
+# Framework-specific
+.next/
+.nuxt/
+.angular/
+
+# Package manager
+.npm/
+.yarn/
+
+# Generated files
+*.min.js
+*.map
