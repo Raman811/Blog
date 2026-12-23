@@ -2,6 +2,50 @@
 import "./blog.css";
 
 import garbage from "../assets/garbage.png";
+import Kath from "../assets/Kath.jpg";
+
+const BACKEND_URL = (
+    import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+).replace(/\/api\/?$/, "");
+
+// Convert old localhost image URLs to Render URLs
+const getImageUrl = (image) => {
+    if (!image || typeof image !== "string") {
+        return Kath;
+    }
+
+    if (image.startsWith("data:")) {
+        return image;
+    }
+
+    if (
+        image.startsWith("http://") ||
+        image.startsWith("https://")
+    ) {
+        try {
+            const imageUrl = new URL(image);
+
+            if (
+                imageUrl.hostname === "localhost" ||
+                imageUrl.hostname === "127.0.0.1"
+            ) {
+                return `${BACKEND_URL}${imageUrl.pathname}${imageUrl.search}`;
+            }
+
+            return image;
+        } catch {
+            return Kath;
+        }
+    }
+
+    const imagePath = image.replace(/^\/+/, "");
+
+    if (imagePath.startsWith("uploads/")) {
+        return `${BACKEND_URL}/${imagePath}`;
+    }
+
+    return `${BACKEND_URL}/uploads/${imagePath}`;
+};
 
 function Blog(props) {
 
@@ -16,9 +60,13 @@ function Blog(props) {
             <div className="container_profile">
 
                 <img
-                    src={props.profile}
-                    alt={props.name}
+                    src={getImageUrl(props.profile)}
+                    alt={props.name || "Profile"}
                     className="profile_pic"
+                    onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = Kath;
+                    }}
                 />
 
                 <div className="profile_info">
@@ -31,7 +79,6 @@ function Blog(props) {
 
                 </div>
 
-
                 {/* Delete Button */}
                 {props.showDelete && (
 
@@ -40,10 +87,8 @@ function Blog(props) {
                         <button
                             type="button"
                             className="delete_button"
-
                             onClick={(event) => {
                                 event.stopPropagation();
-
                                 props.onDelete?.();
                             }}
                         >
@@ -61,14 +106,17 @@ function Blog(props) {
 
             </div>
 
-
             {/* Blog Image and Description */}
             <div className="container_data">
 
                 <img
-                    src={props.image}
+                    src={getImageUrl(props.image)}
                     alt="Blog"
                     className="container_pic"
+                    onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = Kath;
+                    }}
                 />
 
                 <p className="blog_description">
