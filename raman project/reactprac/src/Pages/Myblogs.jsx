@@ -2,7 +2,7 @@
 import "./myblogs.css";
 
 import blogslogo from "../assets/Blogslogo.png";
-import Kath from "../assets/kath.jpg";
+import Kath from "../assets/Kath.jpg";
 import Exit from "../assets/exit.png";
 
 import Blog from "../Component/Blog";
