@@ -11,6 +11,32 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { addBlog } from "../api/blogApi";
 
+// Backend URL for both local development and deployment
+const BACKEND_URL = (
+    import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+).replace(/\/api\/?$/, "");
+
+// Handle profile and uploaded image URLs
+const getImageUrl = (image) => {
+    if (!image) return Kath;
+
+    if (
+        image.startsWith("http://") ||
+        image.startsWith("https://") ||
+        image.startsWith("data:")
+    ) {
+        return image;
+    }
+
+    const imagePath = image.replace(/^\/+/, "");
+
+    if (imagePath.startsWith("uploads/")) {
+        return `${BACKEND_URL}/${imagePath}`;
+    }
+
+    return `${BACKEND_URL}/uploads/${imagePath}`;
+};
+
 function AddBlog() {
 
     const navigate = useNavigate();
@@ -20,6 +46,7 @@ function AddBlog() {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [image, setImage] = useState(null);
+    const [imagePreview, setImagePreview] = useState("");
     const [loading, setLoading] = useState(false);
     const [imageKey, setImageKey] = useState(0);
 
@@ -70,6 +97,7 @@ function AddBlog() {
         if (!selectedFile.type.startsWith("image/")) {
             setImageError("Please select a valid image file.");
             setImage(null);
+            setImagePreview("");
             e.target.value = "";
             return;
         }
@@ -77,11 +105,16 @@ function AddBlog() {
         if (selectedFile.size > 10 * 1024 * 1024) {
             setImageError("Image size must be less than 10MB.");
             setImage(null);
+            setImagePreview("");
             e.target.value = "";
             return;
         }
 
         setImage(selectedFile);
+
+        // Show selected image preview
+        const previewUrl = URL.createObjectURL(selectedFile);
+        setImagePreview(previewUrl);
     };
 
     // Submit blog
@@ -129,6 +162,12 @@ function AddBlog() {
             setTitle("");
             setDescription("");
             setImage(null);
+
+            if (imagePreview) {
+                URL.revokeObjectURL(imagePreview);
+            }
+
+            setImagePreview("");
             setImageKey(prev => prev + 1);
 
             // Redirect after success message
@@ -189,13 +228,13 @@ function AddBlog() {
                         <div className="user_profile">
 
                             <img
-                                src={
-                                    user?.profileImage
-                                        ? `http://localhost:4000/uploads/${user.profileImage}`
-                                        : Kath
-                                }
+                                src={getImageUrl(user?.profileImage)}
                                 alt="Profile"
                                 className="header_profile_image"
+                                onError={(e) => {
+                                    e.currentTarget.onerror = null;
+                                    e.currentTarget.src = Kath;
+                                }}
                             />
 
                             <span
@@ -210,12 +249,6 @@ function AddBlog() {
                                     <p onClick={handleMyProfile}>
                                         My Profile
                                     </p>
-
-                                    {/* <hr className="dropdown_line" />
-
-                                    <p onClick={handleMyBlogs}>
-                                        My Blogs
-                                    </p> */}
 
                                     <hr className="dropdown_line" />
 
@@ -328,6 +361,16 @@ function AddBlog() {
                                 )}
 
                             </div>
+
+                            {/* Selected Image Preview */}
+                            {imagePreview && (
+                                <div className="image_preview">
+                                    <img
+                                        src={imagePreview}
+                                        alt="Selected blog"
+                                    />
+                                </div>
+                            )}
 
                             {imageError && (
                                 <p className="error_message">

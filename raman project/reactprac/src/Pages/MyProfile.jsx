@@ -12,6 +12,11 @@ import { useAuth } from "../context/AuthContext";
 import { getProfile, updateProfileImage } from "../api/userApi";
 
 function MyProfile() {
+
+    const BACKEND_URL = (
+        import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+    ).replace(/\/api\/?$/, "");
+
     const navigate = useNavigate();
     const { user, setUser } = useAuth();
 
@@ -27,8 +32,38 @@ function MyProfile() {
 
     const fileInputRef = useRef(null);
 
+    // Get correct image URL
+    const getImageUrl = (image) => {
+
+        if (!image) {
+            return profilePhoto;
+        }
+
+        // If image is already a complete URL or data URL
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://") ||
+            image.startsWith("data:")
+        ) {
+            return image;
+        }
+
+        // Remove leading slashes
+        const imagePath = image.replace(/^\/+/, "");
+
+        // If image already contains uploads/
+        if (imagePath.startsWith("uploads/")) {
+            return `${BACKEND_URL}/${imagePath}`;
+        }
+
+        // Otherwise add uploads/
+        return `${BACKEND_URL}/uploads/${imagePath}`;
+
+    };
+
     // Fetch Profile
     useEffect(() => {
+
         if (!user) {
             navigate("/login");
             setLoading(false);
@@ -36,7 +71,9 @@ function MyProfile() {
         }
 
         const fetchProfile = async () => {
+
             try {
+
                 setLoading(true);
                 setError("");
 
@@ -49,16 +86,20 @@ function MyProfile() {
                         response.message || "Unable to fetch profile"
                     );
                 }
+
             } catch (error) {
+
                 console.error("Fetch Profile Error:", error);
 
                 setError(
                     error.response?.data?.message ||
                     "Unable to fetch profile"
                 );
+
             } finally {
                 setLoading(false);
             }
+
         };
 
         fetchProfile();
@@ -72,6 +113,7 @@ function MyProfile() {
 
     // Select Profile Image
     const handleImageChange = (e) => {
+
         const file = e.target.files?.[0];
 
         setError("");
@@ -97,16 +139,19 @@ function MyProfile() {
 
         setSelectedImage(file);
         setPreviewImage(URL.createObjectURL(file));
+
     };
 
     // Save Profile Image
     const handleSave = async () => {
+
         if (!selectedImage) {
             setError("Please select a profile image first.");
             return;
         }
 
         try {
+
             setSaving(true);
             setError("");
             setSuccessMessage("");
@@ -117,6 +162,7 @@ function MyProfile() {
             const response = await updateProfileImage(formData);
 
             if (response.success && response.user) {
+
                 setProfile(response.user);
 
                 setUser((prev) => ({
@@ -140,13 +186,16 @@ function MyProfile() {
                 }, 1200);
 
             } else {
+
                 setError(
                     response.message ||
                     "Unable to update profile image."
                 );
+
             }
 
         } catch (error) {
+
             console.error("Update Profile Error:", error);
 
             setError(
@@ -157,10 +206,12 @@ function MyProfile() {
         } finally {
             setSaving(false);
         }
+
     };
 
     // Logout
     const handleLogout = () => {
+
         localStorage.removeItem("token");
         localStorage.removeItem("rememberUser");
 
@@ -168,9 +219,11 @@ function MyProfile() {
         setShowDropdown(false);
 
         navigate("/login");
+
     };
 
     return (
+
         <div className="my_profile">
 
             {/* Header */}
@@ -191,14 +244,13 @@ function MyProfile() {
                     </span>
 
                     {user && (
+
                         <div className="user_profile">
 
                             <img
-                                src={
-                                    user?.profileImage
-                                        ? `http://localhost:4000/uploads/${user.profileImage}`
-                                        : profilePhoto
-                                }
+                                src={getImageUrl(
+                                    profile?.profileImage || user?.profileImage
+                                )}
                                 alt="Profile"
                                 className="header_profile_image"
                                 onError={(e) => {
@@ -216,45 +268,28 @@ function MyProfile() {
                             </span>
 
                             {showDropdown && (
+
                                 <div className="profile_dropdown">
-{/* 
-                                    <p
-                                        onClick={() => {
-                                            setShowDropdown(false);
-                                            navigate("/myprofile");
-                                        }}
-                                    >
-                                        My Profile
-                                    </p>
-
-                                    <hr className="dropdown_line" />
-
-                                    <p
-                                        onClick={() => {
-                                            setShowDropdown(false);
-                                            navigate("/myblogs");
-                                        }}
-                                    >
-                                        My Blogs
-                                    </p>
-
-                                    <hr className="dropdown_line" /> */}
 
                                     <p
                                         className="logout_option"
                                         onClick={handleLogout}
                                     >
                                         Logout
+
                                         <img
                                             src={Exit}
                                             alt="exit_logo"
                                         />
+
                                     </p>
 
                                 </div>
+
                             )}
 
                         </div>
+
                     )}
 
                 </div>
@@ -273,9 +308,7 @@ function MyProfile() {
                         <img
                             src={
                                 previewImage ||
-                                (profile?.profileImage
-                                    ? `http://localhost:4000/uploads/${profile.profileImage}`
-                                    : profilePhoto)
+                                getImageUrl(profile?.profileImage)
                             }
                             alt="Profile"
                             onError={(e) => {
@@ -367,7 +400,9 @@ function MyProfile() {
             <Footer />
 
         </div>
+
     );
+
 }
 
 export default MyProfile;

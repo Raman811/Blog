@@ -15,6 +15,10 @@ import { getAllBlogs } from "../api/blogApi";
 
 function SingleBlogPage() {
 
+    const BACKEND_URL = (
+        import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+    ).replace(/\/api\/?$/, "");
+
     const [showDropdown, setShowDropdown] = useState(false);
     const navigate = useNavigate();
 
@@ -34,6 +38,7 @@ function SingleBlogPage() {
         const fetchBlog = async () => {
 
             try {
+
                 setLoading(true);
                 setError("");
 
@@ -53,11 +58,25 @@ function SingleBlogPage() {
                     return;
                 }
 
+                // Hide selected blog if it is banned or author is suspended
+                if (
+                    selectedBlog.isBanned === true ||
+                    selectedBlog.userId?.isSuspended === true
+                ) {
+                    setBlog(null);
+                    setRelatedBlogs([]);
+                    setError("This blog is not available.");
+                    return;
+                }
+
                 setBlog(selectedBlog);
 
-                // Remove the currently displayed blog
+                // Remove banned blogs and blogs from suspended authors
                 const otherBlogs = blogs.filter(
-                    (item) => item._id !== id
+                    (item) =>
+                        item._id !== id &&
+                        item.isBanned !== true &&
+                        item.userId?.isSuspended !== true
                 );
 
                 // Randomly select two other blogs
@@ -77,22 +96,44 @@ function SingleBlogPage() {
                 );
 
             } finally {
+
                 setLoading(false);
+
             }
+
         };
 
         fetchBlog();
 
     }, [id]);
 
-    // Get uploaded image URL
+    // Get correct image URL
     const getImageUrl = (image) => {
 
         if (!image) {
             return Kath;
         }
 
-        return `http://localhost:4000/uploads/${image}`;
+        // If image is already a complete URL or data URL
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://") ||
+            image.startsWith("data:")
+        ) {
+            return image;
+        }
+
+        // Remove leading slashes
+        const imagePath = image.replace(/^\/+/, "");
+
+        // If image already contains uploads/
+        if (imagePath.startsWith("uploads/")) {
+            return `${BACKEND_URL}/${imagePath}`;
+        }
+
+        // Otherwise add uploads/
+        return `${BACKEND_URL}/uploads/${imagePath}`;
+
     };
 
     // Navigation functions
@@ -112,6 +153,7 @@ function SingleBlogPage() {
     };
 
     const handleLogout = () => {
+
         localStorage.removeItem("token");
         localStorage.removeItem("rememberUser");
 
@@ -119,6 +161,7 @@ function SingleBlogPage() {
         setShowDropdown(false);
 
         navigate("/login");
+
     };
 
     // Open another blog
@@ -142,7 +185,11 @@ function SingleBlogPage() {
             <div className="header">
 
                 <div className="logo_img">
-                    <img src={blogslogo} alt="Logo" />
+                    <img
+                        src={blogslogo}
+                        alt="Logo"
+                        onClick={handleHome}
+                    />
                 </div>
 
                 <div className="header_links">
@@ -160,6 +207,16 @@ function SingleBlogPage() {
                     {user ? (
 
                         <div className="user_profile">
+
+                            <img
+                                src={getImageUrl(user?.profileImage)}
+                                alt="Profile"
+                                className="header_profile_image"
+                                onError={(e) => {
+                                    e.currentTarget.onerror = null;
+                                    e.currentTarget.src = Kath;
+                                }}
+                            />
 
                             <span
                                 onClick={() =>
@@ -190,10 +247,12 @@ function SingleBlogPage() {
                                         onClick={handleLogout}
                                     >
                                         Logout
+
                                         <img
                                             src={Exit}
                                             alt="exit_logo"
                                         />
+
                                     </p>
 
                                 </div>
@@ -236,10 +295,6 @@ function SingleBlogPage() {
                             {blog.userId?.username || "Unknown User"}
                         </h5>
 
-                        {/* <p>
-                            Blog Description: {blog.description}
-                        </p> */}
-
                         <br />
 
                     </div>
@@ -252,15 +307,17 @@ function SingleBlogPage() {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = SinglePageImage;
                         }}
-                    /><br></br>
+                    />
 
-  <p>
-                            <b>Blog Description</b>: {blog.description}
-                        </p>
+                    <br />
+
+                    <p>
+                        <b>Blog Description</b>: {blog.description}
+                    </p>
 
                 </div>
 
-                {/* Right Side - Random Blogs */}
+                {/* Right Side - Related Blogs */}
                 <div className="singleblogpage_data_right">
 
                     <h4>More like this</h4>
@@ -319,6 +376,7 @@ function SingleBlogPage() {
 
         </div>
     );
+
 }
 
 export default SingleBlogPage;

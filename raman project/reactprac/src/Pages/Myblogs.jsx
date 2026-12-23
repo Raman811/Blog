@@ -16,6 +16,10 @@ import { getMyBlog, deleteMyBlog } from "../api/blogApi";
 
 function MyBlogs() {
 
+    const BACKEND_URL = (
+        import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+    ).replace(/\/api\/?$/, "");
+
     const navigate = useNavigate();
     const { user, setUser } = useAuth();
 
@@ -30,17 +34,13 @@ function MyBlogs() {
     const [selectedBlogId, setSelectedBlogId] = useState(null);
     const [deleting, setDeleting] = useState(false);
 
-
     // Fetch logged-in user's blogs
     useEffect(() => {
 
         if (!user) {
-
             navigate("/login");
             setLoading(false);
-
             return;
-
         }
 
         const fetchMyBlogs = async () => {
@@ -92,7 +92,6 @@ function MyBlogs() {
 
     }, [user, navigate]);
 
-
     // Calculate time since blog was posted
     const getTimeAgo = (date) => {
 
@@ -124,18 +123,32 @@ function MyBlogs() {
 
     };
 
-
-    // Get blog image URL
+    // Get correct image URL
     const getImageUrl = (image) => {
 
         if (!image) return Kath;
 
-        if (image.startsWith("http")) return image;
+        // If image is already a complete URL or data URL
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://") ||
+            image.startsWith("data:")
+        ) {
+            return image;
+        }
 
-        return `http://localhost:4000/uploads/${image}`;
+        // Remove leading slashes
+        const imagePath = image.replace(/^\/+/, "");
+
+        // If image already contains uploads/
+        if (imagePath.startsWith("uploads/")) {
+            return `${BACKEND_URL}/${imagePath}`;
+        }
+
+        // Otherwise add uploads/
+        return `${BACKEND_URL}/uploads/${imagePath}`;
 
     };
-
 
     // Navigation functions
     const handleHome = () => {
@@ -145,14 +158,12 @@ function MyBlogs() {
 
     };
 
-
     const handleMyBlogs = () => {
 
         setShowDropdown(false);
         navigate("/myblogs");
 
     };
-
 
     const handleMyProfile = () => {
 
@@ -161,14 +172,12 @@ function MyBlogs() {
 
     };
 
-
     const handleAddBlog = () => {
 
         setShowDropdown(false);
         navigate("/addblog");
 
     };
-
 
     // Logout
     const handleLogout = () => {
@@ -183,7 +192,6 @@ function MyBlogs() {
 
     };
 
-
     // Open delete confirmation popup
     const handleDeleteBlog = (blogId) => {
 
@@ -191,7 +199,6 @@ function MyBlogs() {
         setShowDeletePopup(true);
 
     };
-
 
     // Cancel delete
     const handleCancelDelete = () => {
@@ -202,7 +209,6 @@ function MyBlogs() {
         setSelectedBlogId(null);
 
     };
-
 
     // Confirm and delete blog
     const handleConfirmDelete = async () => {
@@ -251,7 +257,6 @@ function MyBlogs() {
 
     };
 
-
     return (
 
         <div className="homepage_info">
@@ -269,13 +274,11 @@ function MyBlogs() {
 
                 </div>
 
-
                 <div className="header_links">
 
                     <span onClick={handleHome}>
                         Home
                     </span>
-
 
                     {user && (
 
@@ -288,21 +291,19 @@ function MyBlogs() {
 
                     )}
 
-
                     {user ? (
 
                         <div className="user_profile">
 
                             <img
-                                src={
-                                    user?.profileImage
-                                        ? `http://localhost:4000/uploads/${user.profileImage}`
-                                        : Kath
-                                }
+                                src={getImageUrl(user?.profileImage)}
                                 alt="Profile"
                                 className="header_profile_image"
+                                onError={(e) => {
+                                    e.currentTarget.onerror = null;
+                                    e.currentTarget.src = Kath;
+                                }}
                             />
-
 
                             <span
                                 onClick={() =>
@@ -311,7 +312,6 @@ function MyBlogs() {
                             >
                                 {user.username} ▼
                             </span>
-
 
                             {showDropdown && (
 
@@ -357,7 +357,6 @@ function MyBlogs() {
 
             </div>
 
-
             {/* My Blogs Heading and Add Blog Button */}
             <div className="header_bottom">
 
@@ -376,25 +375,18 @@ function MyBlogs() {
 
             </div>
 
-
             {/* Blog Section */}
             <div className="blogs_wrapper">
 
                 {loading && (
-
                     <p>Loading blogs...</p>
-
                 )}
 
-
                 {error && (
-
                     <p className="error_message">
                         {error}
                     </p>
-
                 )}
-
 
                 {!loading && !error && blogs.length === 0 && (
 
@@ -413,7 +405,6 @@ function MyBlogs() {
 
                 )}
 
-
                 {!loading && !error && blogs.map((blog) => (
 
                     <div
@@ -423,11 +414,9 @@ function MyBlogs() {
 
                         <Blog
 
-                            profile={
+                            profile={getImageUrl(
                                 blog.userId?.profileImage
-                                    ? `http://localhost:4000/uploads/${blog.userId.profileImage}`
-                                    : Kath
-                            }
+                            )}
 
                             name={
                                 blog.userId?.username ||
@@ -463,7 +452,6 @@ function MyBlogs() {
 
             </div>
 
-
             {/* Delete Confirmation Popup */}
             {showDeletePopup && (
 
@@ -494,7 +482,6 @@ function MyBlogs() {
                             >
                                 Cancel
                             </button>
-
 
                             <button
                                 type="button"

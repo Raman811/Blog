@@ -14,6 +14,10 @@ import { getAllBlogs } from "../api/blogApi";
 
 function HomePage() {
 
+    const BACKEND_URL = (
+        import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+    ).replace(/\/api\/?$/, "");
+
     const navigate = useNavigate();
     const { user, setUser } = useAuth();
 
@@ -39,15 +43,12 @@ function HomePage() {
                     (blog) => {
 
                         // Hide only this blog if it is banned
-                        const isBlogBanned =
-                            blog.isBanned === true;
+                        const isBlogBanned = blog.isBanned === true;
 
                         // Hide all blogs if their author is suspended
                         const isAuthorSuspended =
                             blog.userId?.isSuspended === true;
 
-                        // Show only blogs that are not banned
-                        // and whose authors are not suspended
                         return !isBlogBanned && !isAuthorSuspended;
                     }
                 );
@@ -106,12 +107,30 @@ function HomePage() {
 
     };
 
-    // Blog image URL
+    // Get correct image URL
     const getImageUrl = (image) => {
 
         if (!image) return Kath;
 
-        return `http://localhost:4000/uploads/${image}`;
+        // If image is already a complete URL or data URL
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://") ||
+            image.startsWith("data:")
+        ) {
+            return image;
+        }
+
+        // Remove leading slashes
+        const imagePath = image.replace(/^\/+/, "");
+
+        // If image already contains uploads/
+        if (imagePath.startsWith("uploads/")) {
+            return `${BACKEND_URL}/${imagePath}`;
+        }
+
+        // Otherwise add uploads/
+        return `${BACKEND_URL}/uploads/${imagePath}`;
 
     };
 
@@ -185,13 +204,13 @@ function HomePage() {
                         <div className="user_profile">
 
                             <img
-                                src={
-                                    user?.profileImage
-                                        ? `http://localhost:4000/uploads/${user.profileImage}`
-                                        : Kath
-                                }
+                                src={getImageUrl(user?.profileImage)}
                                 alt="Profile"
                                 className="header_profile_image"
+                                onError={(e) => {
+                                    e.currentTarget.onerror = null;
+                                    e.currentTarget.src = Kath;
+                                }}
                             />
 
                             <span
@@ -286,11 +305,9 @@ function HomePage() {
 
                         <Blog
 
-                            profile={
+                            profile={getImageUrl(
                                 blog.userId?.profileImage
-                                    ? `http://localhost:4000/uploads/${blog.userId.profileImage}`
-                                    : Kath
-                            }
+                            )}
 
                             name={blog.userId?.username || "Unknown User"}
 
