@@ -7,7 +7,7 @@ import Footer from "../Component/Footer";
 
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Kath from "../assets/kath.jpg";
+import Kath from "../assets/Kath.jpg";
 import Exit from "../assets/exit.png";
 
 import { useAuth } from "../context/AuthContext";
