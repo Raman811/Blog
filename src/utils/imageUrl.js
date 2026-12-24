@@ -4,7 +4,9 @@ const API_URL =
     import.meta.env.VITE_API_URL ||
     "http://localhost:4000/api";
 
-const BACKEND_URL = API_URL.replace(/\/api\/?$/, "").replace(/\/$/, "");
+const BACKEND_URL = API_URL
+    .replace(/\/api\/?$/, "")
+    .replace(/\/$/, "");
 
 export const getImageUrl = (image) => {
     if (!image || typeof image !== "string") {
@@ -30,7 +32,7 @@ export const getImageUrl = (image) => {
         try {
             const imageUrl = new URL(image);
 
-            // Replace old localhost URLs with deployed backend URL
+            // Convert old localhost URLs to Render URLs
             if (
                 imageUrl.hostname === "localhost" ||
                 imageUrl.hostname === "127.0.0.1"
