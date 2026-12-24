@@ -1,0 +1,358 @@
+/* ==============================
+   BLOGS GRID - SAME AS HOMEPAGE
+============================== */
+
+.blogs_wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 280px;
+    column-gap: 0.5rem;
+    row-gap: 0.3rem;
+    width: 100%;
+    max-width: none;
+    padding: 0.3rem 0.6rem;
+    align-items: start;
+    align-content: start;
+    margin: 0;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+
+/* Individual Blog Card */
+
+.blogs_wrapper>div {
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.blogs_wrapper>div:hover {
+    transform: translateY(-3px);
+}
+
+
+/* Blog Component */
+
+.blogs_wrapper .container {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.blogs_wrapper .container_profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.blogs_wrapper .profile_pic {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.blogs_wrapper .profile_info {
+    min-width: 0;
+}
+
+.blogs_wrapper .profile_info h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.blogs_wrapper .profile_data {
+    font-size: 11px;
+}
+
+.blogs_wrapper .container_pic {
+    width: 100%;
+    height: 145px;
+    max-height: none;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.blogs_wrapper .container_data p {
+    font-size: 13px;
+    line-height: 1.4;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
+}
+
+
+/* Loading, empty and error messages */
+
+.blogs_wrapper>p {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    padding: 35px 15px;
+    font-size: 16px;
+    color: #666;
+}
+
+.blogs_wrapper .error_message {
+    color: #e53935;
+}
+
+
+/* Delete button */
+
+.blog_delete {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.delete_button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.delete_button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   DELETE CONFIRMATION POPUP
+============================== */
+
+
+/* Dark overlay covering the entire screen */
+
+.delete_popup_overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 99999;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+
+/* Confirmation box */
+
+.delete_popup {
+    position: relative;
+    width: 100%;
+    max-width: 25rem;
+    padding: 1.8rem;
+    margin: auto;
+    background-color: #fff;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.4rem 1.5rem rgba(0, 0, 0, 0.2);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.delete_popup h3 {
+    margin: 0 0 0.8rem;
+    font-size: 1.3rem;
+    color: #222;
+}
+
+.delete_popup p {
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+
+/* Popup buttons */
+
+.delete_popup_buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cancel_delete,
+.confirm_delete {
+    min-width: 6rem;
+    padding: 0.65rem 1.5rem;
+    border: none;
+    border-radius: 0.4rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cancel_delete {
+    background-color: #e8e8e8;
+    color: #333;
+}
+
+.cancel_delete:hover {
+    background-color: #d5d5d5;
+}
+
+.confirm_delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.confirm_delete:hover {
+    background-color: #bb2534;
+}
+
+.cancel_delete:disabled,
+.confirm_delete:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1024px) {
+    .blogs_wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 260px;
+        column-gap: 0.4rem;
+        row-gap: 0.3rem;
+        padding: 0.3rem 0.5rem;
+    }
+    .blogs_wrapper>div {
+        height: 260px;
+    }
+    .blogs_wrapper .container_pic {
+        height: 125px;
+    }
+}
+
+@media (max-width: 768px) {
+    .blogs_wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 230px;
+        column-gap: 0.3rem;
+        row-gap: 0.25rem;
+        padding: 0.3rem 0.4rem;
+    }
+    .blogs_wrapper>div {
+        height: 230px;
+    }
+    .blogs_wrapper .container {
+        padding: 9px;
+    }
+    .blogs_wrapper .container_pic {
+        height: 105px;
+    }
+    .blogs_wrapper .profile_info h3 {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .blogs_wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 190px;
+        width: 100%;
+        padding: 0.2rem;
+        column-gap: 0.2rem;
+        row-gap: 0.2rem;
+    }
+    .blogs_wrapper>div {
+        height: 190px;
+    }
+    .blogs_wrapper .container {
+        padding: 6px;
+    }
+    .blogs_wrapper .container_profile {
+        gap: 5px;
+        margin-bottom: 6px;
+    }
+    .blogs_wrapper .profile_pic {
+        width: 25px;
+        height: 25px;
+    }
+    .blogs_wrapper .profile_info h3 {
+        font-size: 10px;
+    }
+    .blogs_wrapper .profile_data {
+        font-size: 8px;
+    }
+    .blogs_wrapper .container_pic {
+        height: 85px;
+        margin-bottom: 5px;
+    }
+    .blogs_wrapper .container_data p {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+    .delete_button img {
+        width: 14px;
+        height: 14px;
+    }
+    .delete_popup {
+        max-width: 20rem;
+        padding: 1.3rem;
+    }
+    .delete_popup h3 {
+        font-size: 1.1rem;
+    }
+    .delete_popup p {
+        font-size: 0.85rem;
+    }
+    .delete_popup_buttons {
+        gap: 0.6rem;
+    }
+    .cancel_delete,
+    .confirm_delete {
+        padding: 0.6rem 1rem;
+        min-width: 5rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .blogs_wrapper {
+        grid-auto-rows: 170px;
+        padding: 0.15rem;
+        column-gap: 0.15rem;
+        row-gap: 0.15rem;
+    }
+    .blogs_wrapper>div {
+        height: 170px;
+    }
+    .blogs_wrapper .container_pic {
+        height: 70px;
+    }
+    .blogs_wrapper .profile_info h3 {
+        font-size: 9px;
+    }
+}
