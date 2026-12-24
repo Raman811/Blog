@@ -1,8 +1,12 @@
 import Kath from "../assets/Kath.jpg";
 
+// Use Render URL in production and localhost during local development.
 const API_URL =
     import.meta.env.VITE_API_URL ||
-    "http://localhost:4000/api";
+    (
+        import.meta.env.PROD ?
+        "https://blog-backend-4zdo.onrender.com/api" :
+        "http://localhost:4000/api");
 
 const BACKEND_URL = API_URL
     .replace(/\/api\/?$/, "")
@@ -24,7 +28,7 @@ export const getImageUrl = (image) => {
         return image;
     }
 
-    // Absolute image URLs
+    // Handle absolute URLs
     if (
         image.startsWith("http://") ||
         image.startsWith("https://")
@@ -32,32 +36,28 @@ export const getImageUrl = (image) => {
         try {
             const imageUrl = new URL(image);
 
-            // Convert old localhost URLs to Render URLs
+            // Convert old localhost image URLs to the deployed backend.
             if (
                 imageUrl.hostname === "localhost" ||
                 imageUrl.hostname === "127.0.0.1"
             ) {
-                return `
-$ { BACKEND_URL }
-$ { imageUrl.pathname }
-$ { imageUrl.search }
-`;
+                return `${BACKEND_URL}${imageUrl.pathname}${imageUrl.search}`;
             }
 
             return image;
-        } catch {
+        } catch (error) {
+            console.error("Invalid image URL:", image);
             return Kath;
         }
     }
 
-    // Relative image paths
+    // Handle uploads/filename.jpg
     const imagePath = image.replace(/^\/+/, "");
 
     if (imagePath.startsWith("uploads/")) {
-        return `
-$ { BACKEND_URL }
-/${imagePath}`;
+        return `${BACKEND_URL}/${imagePath}`;
     }
 
+    // Handle filename.jpg
     return `${BACKEND_URL}/uploads/${imagePath}`;
 };
