@@ -5,6 +5,17 @@ import garbage from "../assets/garbage.png";
 import Kath from "../assets/Kath.jpg";
 
 function Blog(props) {
+    // Handle image loading errors
+    const handleImageError = (event) => {
+        console.error(
+            "Image failed to load:",
+            event.currentTarget.src
+        );
+
+        event.currentTarget.onerror = null;
+        event.currentTarget.src = Kath;
+    };
+
     return (
         <div
             className="container"
@@ -17,10 +28,7 @@ function Blog(props) {
                     src={props.profile || Kath}
                     alt={props.name || "Profile"}
                     className="profile_pic"
-                    onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = Kath;
-                    }}
+                    onError={handleImageError}
                 />
 
                 <div className="profile_info">
@@ -40,7 +48,10 @@ function Blog(props) {
                             className="delete_button"
                             onClick={(event) => {
                                 event.stopPropagation();
-                                props.onDelete?.();
+
+                                if (props.onDelete) {
+                                    props.onDelete();
+                                }
                             }}
                         >
                             <img
@@ -59,17 +70,9 @@ function Blog(props) {
 
                 <img
                     src={props.image || Kath}
-                    alt="Blog"
+                    alt={props.title || "Blog"}
                     className="container_pic"
-                    onError={(event) => {
-                        console.error(
-                            "Blog image failed:",
-                            event.currentTarget.src
-                        );
-
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = Kath;
-                    }}
+                    onError={handleImageError}
                 />
 
                 <p className="blog_description">

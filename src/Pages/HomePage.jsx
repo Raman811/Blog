@@ -22,7 +22,7 @@ function HomePage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Fetch blogs
+    // Fetch all blogs
     useEffect(() => {
         let isMounted = true;
 
@@ -50,6 +50,21 @@ function HomePage() {
                 setBlogs(availableBlogs);
 
                 console.log("Available blogs:", availableBlogs);
+
+                // Debug image URLs
+                availableBlogs.forEach((blog) => {
+                    console.log("Blog:", blog.title);
+                    console.log("Original blog image:", blog.image);
+                    console.log(
+                        "Converted blog image:",
+                        getImageUrl(blog.image)
+                    );
+
+                    console.log(
+                        "Converted profile image:",
+                        getImageUrl(blog.userId?.profileImage)
+                    );
+                });
 
             } catch (error) {
                 console.error("Fetch Blogs Error:", error);
@@ -138,6 +153,11 @@ function HomePage() {
 
     // Image fallback
     const handleImageError = (event) => {
+        console.error(
+            "Image failed to load:",
+            event.currentTarget.src
+        );
+
         event.currentTarget.onerror = null;
         event.currentTarget.src = Kath;
     };
@@ -256,40 +276,40 @@ function HomePage() {
                     <p>No blogs available.</p>
                 )}
 
-                {!loading && !error && blogs.map((blog) => (
-                    <div
-                        className="blog_card_wrapper"
-                        key={blog._id}
-                        onClick={() =>
-                            navigate(`/singleblogpage/${blog._id}`)
-                        }
-                    >
+                {!loading && !error && blogs.map((blog) => {
 
-                        <Blog
-                            profile={getImageUrl(
-                                blog.userId?.profileImage
-                            )}
+                    const blogImage = getImageUrl(blog.image);
 
-                            name={
-                                blog.userId?.username ||
-                                "Unknown User"
+                    const profileImage = getImageUrl(
+                        blog.userId?.profileImage
+                    );
+
+                    return (
+                        <div
+                            className="blog_card_wrapper"
+                            key={blog._id}
+                            onClick={() =>
+                                navigate(`/singleblogpage/${blog._id}`)
                             }
+                        >
 
-                            time={getTimeAgo(blog.createdAt)}
+                            <Blog
+                                profile={profileImage}
+                                name={
+                                    blog.userId?.username ||
+                                    "Unknown User"
+                                }
+                                time={getTimeAgo(blog.createdAt)}
+                                device="android"
+                                image={blogImage}
+                                description={blog.description}
+                                title={blog.title}
+                                showDelete={false}
+                            />
 
-                            device="android"
-
-                            image={getImageUrl(blog.image)}
-
-                            description={blog.description}
-
-                            title={blog.title}
-
-                            showDelete={false}
-                        />
-
-                    </div>
-                ))}
+                        </div>
+                    );
+                })}
 
             </div>
 
