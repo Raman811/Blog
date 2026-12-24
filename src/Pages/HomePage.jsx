@@ -38,8 +38,7 @@ function HomePage() {
                 // Hide banned blogs and blogs of suspended authors
                 const availableBlogs = (response.blogs || []).filter(
                     (blog) => {
-                        const isBlogBanned =
-                            blog.isBanned === true;
+                        const isBlogBanned = blog.isBanned === true;
 
                         const isAuthorSuspended =
                             blog.userId?.isSuspended === true;
@@ -137,6 +136,12 @@ function HomePage() {
         navigate("/login");
     };
 
+    // Image fallback
+    const handleImageError = (event) => {
+        event.currentTarget.onerror = null;
+        event.currentTarget.src = Kath;
+    };
+
     return (
         <div className="homepage_info">
 
@@ -169,15 +174,7 @@ function HomePage() {
                                 src={getImageUrl(user?.profileImage)}
                                 alt="Profile"
                                 className="header_profile_image"
-                                onError={(event) => {
-                                    console.error(
-                                        "Profile image failed:",
-                                        event.currentTarget.src
-                                    );
-
-                                    event.currentTarget.onerror = null;
-                                    event.currentTarget.src = Kath;
-                                }}
+                                onError={handleImageError}
                             />
 
                             <span
