@@ -1,3 +1,4 @@
+
 import "./singleblogpage.css";
 
 import blogslogo from "../assets/Blogslogo.png";
@@ -12,13 +13,12 @@ import Exit from "../assets/exit.png";
 
 import { useAuth } from "../context/AuthContext";
 import { getAllBlogs } from "../api/blogApi";
+import { getImageUrl } from "../utils/imageUrl";
 
 function SingleBlogPage() {
-
     const [showDropdown, setShowDropdown] = useState(false);
 
     const navigate = useNavigate();
-
     const { user, setUser } = useAuth();
 
     // Get selected blog ID from URL
@@ -30,56 +30,12 @@ function SingleBlogPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Backend URL
-   const BACKEND_URL = (
-    import.meta.env.VITE_API_URL || "http://localhost:4000/api"
-).replace(/\/api\/?$/, "");
-
-const getImageUrl = (image) => {
-    if (!image) return Kath;
-
-    if (image.startsWith("data:")) {
-        return image;
-    }
-
-    if (
-        image.startsWith("http://") ||
-        image.startsWith("https://")
-    ) {
-        try {
-            const imageUrl = new URL(image);
-
-            if (
-                imageUrl.hostname === "localhost" ||
-                imageUrl.hostname === "127.0.0.1"
-            ) {
-                return `${BACKEND_URL}${imageUrl.pathname}${imageUrl.search}`;
-            }
-
-            return image;
-        } catch {
-            return Kath;
-        }
-    }
-
-    const imagePath = image.replace(/^\/+/, "");
-
-    if (imagePath.startsWith("uploads/")) {
-        return `${BACKEND_URL}/${imagePath}`;
-    }
-
-    return `${BACKEND_URL}/uploads/${imagePath}`;
-};
-
     // Fetch selected blog and related blogs
     useEffect(() => {
-
         let isMounted = true;
 
         const fetchBlog = async () => {
-
             try {
-
                 setLoading(true);
                 setError("");
 
@@ -99,13 +55,10 @@ const getImageUrl = (image) => {
 
                 // Blog not found
                 if (!selectedBlog) {
-
                     setBlog(null);
                     setRelatedBlogs([]);
                     setError("Blog not found");
-
                     return;
-
                 }
 
                 // Check selected blog status
@@ -117,38 +70,30 @@ const getImageUrl = (image) => {
 
                 // Hide banned blog or suspended author's blog
                 if (isBlogBanned || isAuthorSuspended) {
-
                     setBlog(null);
                     setRelatedBlogs([]);
-
                     setError("This blog is not available.");
-
                     return;
-
                 }
 
                 setBlog(selectedBlog);
 
                 // Filter other available blogs
-                const otherBlogs = blogs.filter(
-                    (item) => {
+                const otherBlogs = blogs.filter((item) => {
+                    const isSameBlog = item._id === id;
 
-                        const isSameBlog = item._id === id;
+                    const isBanned =
+                        item.isBanned === true;
 
-                        const isBanned =
-                            item.isBanned === true;
+                    const isSuspended =
+                        item.userId?.isSuspended === true;
 
-                        const isSuspended =
-                            item.userId?.isSuspended === true;
-
-                        return (
-                            !isSameBlog &&
-                            !isBanned &&
-                            !isSuspended
-                        );
-
-                    }
-                );
+                    return (
+                        !isSameBlog &&
+                        !isBanned &&
+                        !isSuspended
+                    );
+                });
 
                 // Randomly select two related blogs
                 const randomBlogs = [...otherBlogs]
@@ -161,26 +106,20 @@ const getImageUrl = (image) => {
                 console.log("Related blogs:", randomBlogs);
 
             } catch (error) {
-
                 console.error("Fetch Single Blog Error:", error);
 
                 if (isMounted) {
-
                     setError(
                         error.response?.data?.message ||
                         "Unable to fetch blog"
                     );
-
                 }
 
             } finally {
-
                 if (isMounted) {
                     setLoading(false);
                 }
-
             }
-
         };
 
         fetchBlog();
@@ -188,34 +127,26 @@ const getImageUrl = (image) => {
         return () => {
             isMounted = false;
         };
-
     }, [id]);
 
     // Navigation functions
     const handleHome = () => {
-
         setShowDropdown(false);
         navigate("/");
-
     };
 
     const handleMyBlogs = () => {
-
         setShowDropdown(false);
         navigate("/myblogs");
-
     };
 
     const handleMyProfile = () => {
-
         setShowDropdown(false);
         navigate("/myprofile");
-
     };
 
     // Logout
     const handleLogout = () => {
-
         localStorage.removeItem("token");
         localStorage.removeItem("rememberUser");
 
@@ -223,47 +154,36 @@ const getImageUrl = (image) => {
         setShowDropdown(false);
 
         navigate("/login");
-
     };
 
     // Open another blog
     const handleRelatedBlog = (blogId) => {
-
         setShowDropdown(false);
-
         navigate(`/singleblogpage/${blogId}`);
-
     };
 
     // Loading state
     if (loading) {
-
         return <p>Loading blog...</p>;
-
     }
 
     // Error state
     if (error || !blog) {
-
         return <p>{error || "Blog not found"}</p>;
-
     }
 
     return (
-
         <div className="singleblogpage">
 
             {/* Header */}
             <div className="header">
 
                 <div className="logo_img">
-
                     <img
                         src={blogslogo}
                         alt="Logo"
                         onClick={handleHome}
                     />
-
                 </div>
 
                 <div className="header_links">
@@ -273,15 +193,12 @@ const getImageUrl = (image) => {
                     </span>
 
                     {user && (
-
                         <span onClick={handleMyBlogs}>
                             My Blogs
                         </span>
-
                     )}
 
                     {user ? (
-
                         <div className="user_profile">
 
                             <img
@@ -289,7 +206,6 @@ const getImageUrl = (image) => {
                                 alt="Profile"
                                 className="header_profile_image"
                                 onError={(event) => {
-
                                     console.error(
                                         "Profile image failed:",
                                         event.currentTarget.src
@@ -297,7 +213,6 @@ const getImageUrl = (image) => {
 
                                     event.currentTarget.onerror = null;
                                     event.currentTarget.src = Kath;
-
                                 }}
                             />
 
@@ -310,7 +225,6 @@ const getImageUrl = (image) => {
                             </span>
 
                             {showDropdown && (
-
                                 <div className="profile_dropdown">
 
                                     <p onClick={handleMyProfile}>
@@ -335,28 +249,22 @@ const getImageUrl = (image) => {
                                             src={Exit}
                                             alt="exit_logo"
                                         />
-
                                     </p>
 
                                 </div>
-
                             )}
 
                         </div>
-
                     ) : (
-
                         <button
                             className="btn"
                             onClick={() => navigate("/login")}
                         >
                             Sign In
                         </button>
-
                     )}
 
                 </div>
-
             </div>
 
             {/* Blog Content */}
@@ -390,7 +298,6 @@ const getImageUrl = (image) => {
                             console.log("Selected blog image loaded");
                         }}
                         onError={(event) => {
-
                             console.error(
                                 "Selected blog image failed:",
                                 event.currentTarget.src
@@ -398,7 +305,6 @@ const getImageUrl = (image) => {
 
                             event.currentTarget.onerror = null;
                             event.currentTarget.src = SinglePageImage;
-
                         }}
                     />
 
@@ -416,9 +322,7 @@ const getImageUrl = (image) => {
                     <h4>More like this</h4>
 
                     {relatedBlogs.length > 0 ? (
-
                         relatedBlogs.map((relatedBlog) => (
-
                             <div
                                 className="related_blog_card"
                                 key={relatedBlog._id}
@@ -432,7 +336,6 @@ const getImageUrl = (image) => {
                                     src={getImageUrl(relatedBlog.image)}
                                     alt={relatedBlog.title || "Related blog"}
                                     onError={(event) => {
-
                                         console.error(
                                             "Related blog image failed:",
                                             event.currentTarget.src
@@ -440,7 +343,6 @@ const getImageUrl = (image) => {
 
                                         event.currentTarget.onerror = null;
                                         event.currentTarget.src = SinglePageImage;
-
                                     }}
                                 />
 
@@ -460,13 +362,9 @@ const getImageUrl = (image) => {
                                 </small>
 
                             </div>
-
                         ))
-
                     ) : (
-
                         <p>No other blogs available.</p>
-
                     )}
 
                 </div>
@@ -477,9 +375,7 @@ const getImageUrl = (image) => {
             <Footer />
 
         </div>
-
     );
-
 }
 
 export default SingleBlogPage;

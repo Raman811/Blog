@@ -10,47 +10,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { addBlog } from "../api/blogApi";
-
-// Backend URL for local development and deployment
-const BACKEND_URL = (
-    import.meta.env.VITE_API_URL || "http://localhost:4000/api"
-).replace(/\/api\/?$/, "");
-
-const getImageUrl = (image) => {
-    if (!image) return Kath;
-
-    if (image.startsWith("data:")) {
-        return image;
-    }
-
-    if (
-        image.startsWith("http://") ||
-        image.startsWith("https://")
-    ) {
-        try {
-            const imageUrl = new URL(image);
-
-            if (
-                imageUrl.hostname === "localhost" ||
-                imageUrl.hostname === "127.0.0.1"
-            ) {
-                return `${BACKEND_URL}${imageUrl.pathname}${imageUrl.search}`;
-            }
-
-            return image;
-        } catch {
-            return Kath;
-        }
-    }
-
-    const imagePath = image.replace(/^\/+/, "");
-
-    if (imagePath.startsWith("uploads/")) {
-        return `${BACKEND_URL}/${imagePath}`;
-    }
-
-    return `${BACKEND_URL}/uploads/${imagePath}`;
-};
+import { getImageUrl } from "../utils/imageUrl";
 
 function AddBlog() {
     const navigate = useNavigate();

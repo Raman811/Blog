@@ -10,12 +10,9 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getProfile, updateProfileImage } from "../api/userApi";
+import { getImageUrl } from "../utils/imageUrl";
 
 function MyProfile() {
-    const BACKEND_URL = (
-        import.meta.env.VITE_API_URL || "http://localhost:4000/api"
-    ).replace(/\/api\/?$/, "");
-
     const navigate = useNavigate();
     const { user, setUser } = useAuth();
 
@@ -30,49 +27,6 @@ function MyProfile() {
     const [saving, setSaving] = useState(false);
 
     const fileInputRef = useRef(null);
-
-    // Get correct image URL
-    const getImageUrl = (image) => {
-        if (!image || typeof image !== "string") {
-            return profilePhoto;
-        }
-
-        // Handle data URLs
-        if (image.startsWith("data:")) {
-            return image;
-        }
-
-        // Handle absolute URLs
-        if (
-            image.startsWith("http://") ||
-            image.startsWith("https://")
-        ) {
-            try {
-                const imageUrl = new URL(image);
-
-                // Replace localhost URLs with deployed backend URL
-                if (
-                    imageUrl.hostname === "localhost" ||
-                    imageUrl.hostname === "127.0.0.1"
-                ) {
-                    return `${BACKEND_URL}${imageUrl.pathname}${imageUrl.search}`;
-                }
-
-                return image;
-            } catch {
-                return profilePhoto;
-            }
-        }
-
-        // Handle relative image paths
-        const imagePath = image.replace(/^\/+/, "");
-
-        if (imagePath.startsWith("uploads/")) {
-            return `${BACKEND_URL}/${imagePath}`;
-        }
-
-        return `${BACKEND_URL}/uploads/${imagePath}`;
-    };
 
     // Fetch Profile
     useEffect(() => {
@@ -191,7 +145,6 @@ function MyProfile() {
                 }));
 
                 setSelectedImage(null);
-
                 setPreviewImage("");
 
                 // Reset file input
